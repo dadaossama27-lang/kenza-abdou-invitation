@@ -36,6 +36,7 @@ h1{font-size:clamp(38px,9vw,68px);font-weight:normal;line-height:1.05;margin:12p
   background:var(--gold);color:#fff;text-decoration:none;font-size:14px;
   letter-spacing:.5px;cursor:pointer;font-family:inherit
 }
+.btn:disabled{opacity:.65;cursor:not-allowed}
 .btn-outline{background:rgba(255,250,241,0.9);color:#6a5034}
 .rsvp{
   margin-top:34px;padding-top:26px;border-top:1px solid #d4bd96;
@@ -77,7 +78,7 @@ h1{font-size:clamp(38px,9vw,68px);font-weight:normal;line-height:1.05;margin:12p
 <div class="address"><strong>Salle des fêtes Anya Mizou</strong><br>Réghaïa</div>
 <a class="btn btn-outline" href="https://maps.app.goo.gl/tKGpYafrvNRE9zjh9?g_st=ac" target="_blank" rel="noopener">Voir l'itinéraire (Google Maps)</a>
 
-<form class="rsvp" id="rsvpForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<form class="rsvp" id="rsvpForm">
   <h2>Confirmation de présence (RSVP)</h2>
   <label for="guestName">Nom et prénom</label>
   <input id="guestName" name="guest_name" type="text" required placeholder="Votre nom complet">
@@ -98,14 +99,22 @@ h1{font-size:clamp(38px,9vw,68px);font-weight:normal;line-height:1.05;margin:12p
   <label for="note">Message (optionnel)</label>
   <textarea id="note" name="note" rows="2" placeholder="Un mot pour les mariés..."></textarea>
 
-  <button class="btn" type="submit">Confirmer ma réponse</button>
+  <button class="btn" id="submitBtn" type="submit">Confirmer ma réponse</button>
   <div class="rsvp-msg" id="rsvpMsg"></div>
 </form>
 
 <div class="footer">Votre présence sera notre plus beau cadeau.</div>
 <div class="flourish">❧</div>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
+const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
 const target = new Date('2027-04-22T15:00:00+01:00').getTime();
 function tick(){
  const left=target-Date.now();
@@ -122,6 +131,7 @@ const attendanceSelect = document.getElementById('attendance');
 const guestsWrapper = document.getElementById('guestsWrapper');
 const guestsInput = document.getElementById('guests');
 const statusLabel = document.getElementById('statusLabel');
+const submitBtn = document.getElementById('submitBtn');
 const msg = document.getElementById('rsvpMsg');
 
 function syncGuestsField(){
@@ -147,19 +157,21 @@ form.addEventListener('submit', async function(e){
 
   const name = document.getElementById('guestName').value.trim();
   const status = attendanceSelect.value;
-  const count = Number(guestsInput.value);
+  const count = status === 'absent' ? 0 : Number(guestsInput.value);
+  const note = document.getElementById('note').value.trim();
 
-  const formData = new FormData(form);
-  formData.set('guests_count', status === 'absent' ? '0' : String(count));
+  const templateParams = {
+    guest_name: name,
+    attendance: status,
+    status_label: status === 'absent' ? 'Absent(e)' : 'Présent(e)',
+    guests_count: count,
+    note: note || '—'
+  };
+
+  submitBtn.disabled = true;
 
   try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
-    });
-
-    if(!res.ok) throw new Error('submit_failed');
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
 
     msg.classList.remove('error');
     msg.textContent = status === 'present'
@@ -169,9 +181,12 @@ form.addEventListener('submit', async function(e){
     form.reset();
     syncGuestsField();
   } catch (err) {
+    const detail = err && (err.text || err.message) ? ` (${err.text || err.message})` : '';
     msg.classList.add('error');
-    msg.textContent = "Désolé, l'envoi a échoué. Vérifiez votre identifiant Formspree.";
+    msg.textContent = `Désolé, l'envoi a échoué${detail}. Vérifiez vos clés EmailJS et le domaine autorisé.`;
     msg.style.display = 'block';
+  } finally {
+    submitBtn.disabled = false;
   }
 });
 </script>
