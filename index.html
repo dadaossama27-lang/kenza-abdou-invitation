@@ -1,205 +1,65 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة خاصة</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 1.5rem 1rem;
-      background: #faf7f2;
-      color: #222;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-    }
-    .card {
-      max-width: 520px;
-      width: 100%;
-      background: #fff;
-      padding: 2rem 1.5rem;
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-    h1 { margin: 0.3rem 0 0.8rem; color: #1f2937; }
-    .subtitle { color: #6b7280; margin: 0; }
-    .details { margin: 1rem 0 1.5rem; line-height: 1.7; }
-
-    /* تنسيق العد التنازلي */
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-      margin: 1.25rem 0 1.75rem;
-    }
-    .time-box {
-      background: #f3efe6;
-      padding: 0.75rem 0.25rem;
-      border-radius: 12px;
-    }
-    .time-box span {
-      display: block;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #1f2937;
-    }
-    .time-box small {
-      color: #6b7280;
-      font-size: 0.8rem;
-    }
-
-    /* تنسيق الأزرار والنموذج */
-    .btn {
-      display: inline-block;
-      width: 100%;
-      padding: 0.8rem 1.2rem;
-      border: none;
-      border-radius: 999px;
-      background: #1f2937;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .btn-outline {
-      background: transparent;
-      color: #1f2937;
-      border: 1.5px solid #1f2937;
-      margin-bottom: 1.5rem;
-    }
-    form {
-      text-align: right;
-      border-top: 1px solid #e5e7eb;
-      padding-top: 1.5rem;
-    }
-    form h2 {
-      text-align: center;
-      font-size: 1.2rem;
-      margin: 0 0 1rem;
-    }
-    label {
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 0.35rem;
-      color: #374151;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.7rem;
-      margin-bottom: 1rem;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    .note-msg {
-      margin-top: 1rem;
-      padding: 0.9rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #ecfdf5;
-      color: #065f46;
-      text-align: center;
-      display: none;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenza & Abdou — Invitation</title>
+<style>
+:root{--ink:#51402f;--gold:#a7834b;--paper:#fbf5e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 15% 18%,#fff8f2 0,transparent 32%),radial-gradient(ellipse at 85% 82%,#ead1d0 0,transparent 34%),linear-gradient(135deg,#e8d8d2 0%,#f5e9df 48%,#e3d0c9 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.card{width:min(100%,650px);background:linear-gradient(145deg,#fffdf8 0%,#fbf3eb 55%,#f7eee8 100%);border:1px solid #c7aa78;outline:5px double #c7aa78;outline-offset:-12px;padding:54px 28px;text-align:center;box-shadow:0 18px 55px #67483d30;position:relative}
+.kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.flourish{font-size:26px;color:var(--gold);margin:18px}
+h1{font-size:clamp(38px,9vw,68px);font-weight:normal;line-height:1.05;margin:12px 0;color:#6a5034}
+.amp{font-style:italic;color:var(--gold)}
+.intro{font-size:17px;line-height:1.7;margin:22px auto;max-width:440px}
+.family{font-size:19px;letter-spacing:2px;margin:25px 0}
+.date{font-size:24px;color:#795b36;margin:22px 0}
+.details{line-height:1.9;font-size:16px;margin:20px 0}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:28px 0}
+.unit{min-width:72px;border:1px solid #d4bd96;padding:12px 8px;background:#fffaf1}
+.num{display:block;font-size:25px;color:#765832}
+.caption{font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#88765d}
+.address{font-size:15px;line-height:1.7;margin-top:24px}
+.map-link{display:inline-block;margin-top:16px;padding:12px 22px;border:1px solid #b99a68;border-radius:28px;background:linear-gradient(135deg,#fffaf2,#f1e3d5);color:#6a5034;text-decoration:none;font: bold 13px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 4px 14px #67483d18}
+.map-link:active{transform:scale(.98)}
+.footer{font-size:13px;font-style:italic;color:#90754d;margin-top:26px}
+@media(max-width:420px){.card{padding:44px 20px}.intro{font-size:15px}}
+</style>
 </head>
 <body>
-  <main class="card">
-    <p class="subtitle">نتشرف بدعوتكم لحضور</p>
-    <h1>حفل زفافنا</h1>
-
-    <div class="details">
-      <div><strong>التاريخ:</strong> الخميس 22 أفريل 2027 — الساعة 18:00</div>
-      <div><strong>المكان:</strong> قاعة الأفراح</div>
-    </div>
-
-    <!-- العد التنازلي -->
-    <div class="countdown" id="countdown">
-      <div class="time-box"><span id="days">00</span><small>يوم</small></div>
-      <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
-      <div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
-      <div class="time-box"><span id="seconds">00</span><small>ثانية</small></div>
-    </div>
-
-    <a class="btn btn-outline" href="https://maps.app.goo.gl/tKGpYafrvNRE9zjh9?g_st=ac" target="_blank" rel="noopener">
-      فتح الموقع على الخريطة
-    </a>
-
-    <!-- نموذج تأكيد الحضور RSVP -->
-    <form id="rsvpForm">
-      <h2>تأكيد الحضور (RSVP)</h2>
-
-      <label for="guestName">الاسم الكامل</label>
-      <input type="text" id="guestName" required placeholder="أدخل اسمك الكامل" />
-
-      <label for="attendance">حالة الحضور</label>
-      <select id="attendance" required>
-        <option value="سأحضر بإذن الله">سأحضر بإذن الله</option>
-        <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
-      </select>
-
-      <label for="guestsCount">عدد المرافقين</label>
-      <input type="number" id="guestsCount" min="0" max="10" value="0" />
-
-      <label for="guestNote">ملاحظات أو رسالة تهنئة (اختياري)</label>
-      <textarea id="guestNote" rows="2" placeholder="اكتب رسالتك هنا..."></textarea>
-
-      <button type="submit" class="btn">تأكيد الرد</button>
-      <div class="note-msg" id="successMsg"></div>
-    </form>
-  </main>
-
-  <script>
-    // 1. إعداد تاريخ المناسبة للعد التنازلي: 22 أفريل 2027 الساعة 18:00
-    const eventDate = new Date("2027-04-22T18:00:00").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = eventDate - now;
-
-      if (distance <= 0) {
-        document.getElementById("countdown").innerHTML =
-          "<div style='grid-column: span 4; font-weight: bold;'>حان موعد المناسبة!</div>";
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById("days").textContent = String(days).padStart(2, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // 2. عرض رسالة تأكيد داخل الصفحة بدون رقم هاتف
-    document.getElementById("rsvpForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const name = document.getElementById("guestName").value.trim();
-      const attendance = document.getElementById("attendance").value;
-      const msgBox = document.getElementById("successMsg");
-
-      if (attendance === "سأحضر بإذن الله") {
-        msgBox.textContent = `شكراً لك يا ${name}! تم تسجيل ردك، ويسعدنا حضورك معنا.`;
-      } else {
-        msgBox.textContent = `شكراً لك يا ${name} على الرد، نتمنى أن نراك في مناسبات قادمة بإذن الله.`;
-      }
-
-      msgBox.style.display = "block";
-      this.reset();
-    });
-  </script>
+<main class="card">
+<div class="kicker">Vous êtes cordialement invités</div>
+<div class="flourish">❧ ✦ ❧</div>
+<div class="family">FAMILLE BENAIBOUCHE</div>
+<p class="intro">a le plaisir de vous convier à célébrer le mariage de</p>
+<h1>Kenza <span class="amp">&</span> Abdou</h1>
+<div class="flourish">❦</div>
+<div class="date">Jeudi 22 avril 2027</div>
+<div class="details">Accueil des invités : <strong>15h00</strong><br>Arrivée de la mariée : <strong>16h00</strong></div>
+<div class="kicker">Le grand jour dans</div>
+<div class="countdown" id="countdown">
+<div class="unit"><span class="num" id="days">—</span><span class="caption">Jours</span></div>
+<div class="unit"><span class="num" id="hours">—</span><span class="caption">Heures</span></div>
+<div class="unit"><span class="num" id="minutes">—</span><span class="caption">Minutes</span></div>
+<div class="unit"><span class="num" id="seconds">—</span><span class="caption">Secondes</span></div>
+</div>
+<div class="address"><strong>Salle des fêtes Anya Mizou</strong><br>Réghaïa<br><a class="map-link" href="https://maps.app.goo.gl/gksJiLtUpQchzpKg7" target="_blank" rel="noopener noreferrer">📍 Voir le lieu sur Google Maps</a></div>
+<div class="footer">Votre présence sera notre plus beau cadeau.</div>
+<div class="flourish">❧</div>
+</main>
+<script>
+const target = new Date('2027-04-22T15:00:00+01:00').getTime();
+function tick(){
+ const left=target-Date.now();
+ if(left<=0){document.getElementById('countdown').textContent='Le grand jour est arrivé !';return;}
+ document.getElementById('days').textContent=Math.floor(left/86400000);
+ document.getElementById('hours').textContent=Math.floor(left/3600000)%24;
+ document.getElementById('minutes').textContent=Math.floor(left/60000)%60;
+ document.getElementById('seconds').textContent=Math.floor(left/1000)%60;
+}
+tick();setInterval(tick,1000);
+</script>
 </body>
 </html>
