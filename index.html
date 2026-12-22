@@ -5,31 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Confirmation de présence — Kenza &amp; Abdou</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      padding: 24px;
+      padding: 24px 16px;
       background: #1b1510;
       color: #efe2c8;
       font-family: Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .rsvp-card {
+      width: 100%;
       max-width: 560px;
-      margin: 0 auto;
-      padding: 28px;
+      padding: 28px 24px;
       background: #241b14;
       border: 1px solid #9d7d4a;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     h2 {
       margin: 0 0 8px;
       text-align: center;
       color: #e6cb96;
       font-weight: normal;
+      font-size: 24px;
     }
     .subtitle {
-      margin: 0 0 22px;
+      margin: 0 0 24px;
       text-align: center;
       font-size: 14px;
       color: #cbb58c;
+      line-height: 1.5;
     }
     .field {
       margin-bottom: 16px;
@@ -40,15 +50,22 @@
       font-size: 14px;
       color: #e6cb96;
     }
-    input, select, textarea {
+    input,
+    select,
+    textarea {
       width: 100%;
-      box-sizing: border-box;
       padding: 11px 12px;
       background: #31251b;
       color: #f6ebd4;
       border: 1px solid #8a6c3e;
       font-family: inherit;
       font-size: 15px;
+      outline: none;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #e6cb96;
     }
     .hidden {
       display: none;
@@ -56,12 +73,17 @@
     button {
       width: 100%;
       padding: 13px;
+      margin-top: 6px;
       background: #7c5823;
       color: #fff6e5;
       border: 1px solid #c7aa78;
       font-family: inherit;
       font-size: 16px;
       cursor: pointer;
+      transition: background 0.2s ease, opacity 0.2s ease;
+    }
+    button:hover:not(:disabled) {
+      background: #93692c;
     }
     button:disabled {
       opacity: 0.6;
@@ -69,32 +91,34 @@
     }
     .status {
       margin-top: 14px;
-      min-height: 20px;
+      min-height: 22px;
       font-size: 14px;
       text-align: center;
+      line-height: 1.5;
     }
-    .status.ok { color: #b7e4b0; }
-    .status.err { color: #f29b9b; }
-    .preview-wrap {
-      margin-top: 24px;
+    .status.ok {
+      color: #b7e4b0;
     }
-    .preview-title {
-      font-size: 13px;
-      color: #cbb58c;
-      margin: 0 0 8px;
-      text-align: center;
+    .status.err {
+      color: #f29b9b;
     }
   </style>
 </head>
 <body>
   <div class="rsvp-card">
     <h2>Confirmation de présence (RSVP)</h2>
-    <p class="subtitle">Salle des fêtes Anya Mizou — Réghaïa</p>
+    <p class="subtitle">Salle des fêtes Anya Mizou — Réghaïa<br />22 avril 2027</p>
 
     <form id="rsvpForm" novalidate>
       <div class="field">
         <label for="guestName">Nom et prénom</label>
-        <input id="guestName" name="guest_name" type="text" required placeholder="Votre nom complet" />
+        <input
+          id="guestName"
+          name="guest_name"
+          type="text"
+          required
+          placeholder="Votre nom complet"
+        />
       </div>
 
       <div class="field">
@@ -108,29 +132,37 @@
 
       <div class="field" id="guestsField">
         <label for="guestsCount">Nombre de personnes</label>
-        <input id="guestsCount" name="guests_count" type="number" min="1" max="20" value="1" />
+        <input
+          id="guestsCount"
+          name="guests_count"
+          type="number"
+          min="1"
+          max="20"
+          value="1"
+        />
       </div>
 
       <div class="field">
         <label for="noteInput">Message (optionnel)</label>
-        <textarea id="noteInput" name="note" rows="3">Merci pour l'invitation</textarea>
+        <textarea
+          id="noteInput"
+          name="note"
+          rows="3"
+          placeholder="Écrivez un petit mot..."
+        >Merci pour l'invitation</textarea>
       </div>
 
       <button id="submitBtn" type="submit">Confirmer ma réponse</button>
       <div id="statusMsg" class="status" role="status"></div>
     </form>
-
-    <div class="preview-wrap">
-      <p class="preview-title">Aperçu de l'e-mail (Render)</p>
-      <div id="emailPreview"></div>
-    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
+    // معرّفات EmailJS (تأكد من تطابق حالة الأحرف مع لوحة التحكم لديك)
     const EMAILJS_PUBLIC_KEY = "G9g6-Z5H_8PR59RX5";
-    const EMAILJS_SERVICE_ID = "Service_6rzol9l";
-    const EMAILJS_TEMPLATE_ID = "Template_p7w23bw";
+    const EMAILJS_SERVICE_ID = "service_6rzol9l";
+    const EMAILJS_TEMPLATE_ID = "template_p7w23bw";
 
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
@@ -142,16 +174,6 @@
     const noteInput = document.getElementById("noteInput");
     const submitBtn = document.getElementById("submitBtn");
     const statusMsg = document.getElementById("statusMsg");
-    const emailPreview = document.getElementById("emailPreview");
-
-    function escapeHtml(value = "") {
-      return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
 
     function getFormState() {
       const responseValue = responseSelect.value;
@@ -167,45 +189,22 @@
           ? "Je serai présent(e)"
           : "Non sélectionnée";
 
-      return { responseValue, isDecline, guestName, guestsCount, note, statusLabel };
-    }
-
-    function renderEmailHtml(state) {
-      const safeName = escapeHtml(state.guestName || "—");
-      const safeStatus = escapeHtml(state.statusLabel);
-      const safeGuests = escapeHtml(state.guestsCount);
-      const safeNote = escapeHtml(state.note);
-
-      return `
-        <div style="font-family: Georgia, serif; color: #51402f; background: #fbf5e9; padding: 20px; border: 1px solid #c7aa78;">
-          <h3 style="margin: 0 0 10px; color: #6a5034;">Nouvelle réponse RSVP — Kenza &amp; Abdou</h3>
-          <p style="margin: 0 0 14px; font-size: 14px;">Une confirmation de présence a été reçue pour le mariage du 22 avril 2027.</p>
-          <table role="presentation" style="width: 100%; border-collapse: collapse; background: #fffaf1; border: 1px solid #d4bd96; font-size: 14px;">
-            <tr>
-              <td style="padding: 8px 10px; border-bottom: 1px solid #e6d7bd;"><strong>Nom et prénom</strong></td>
-              <td style="padding: 8px 10px; border-bottom: 1px solid #e6d7bd;">${safeName}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 10px; border-bottom: 1px solid #e6d7bd;"><strong>Réponse</strong></td>
-              <td style="padding: 8px 10px; border-bottom: 1px solid #e6d7bd;">${safeStatus}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 10px; border-bottom: 1px solid #e6d7bd;"><strong>Nombre de personnes</strong></td>
-              <td style="padding: 8px 10px; border-bottom: 1px solid #e6d7bd;">${safeGuests}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 10px;"><strong>Message</strong></td>
-              <td style="padding: 8px 10px;">${safeNote}</td>
-            </tr>
-          </table>
-        </div>
-      `;
+      return {
+        responseValue,
+        isDecline,
+        guestName,
+        guestsCount,
+        note,
+        statusLabel,
+      };
     }
 
     function renderUi(statusText = "", statusType = "", isSubmitting = false) {
       const state = getFormState();
+
       guestsField.classList.toggle("hidden", state.isDecline);
       guestsInput.required = !state.isDecline;
+
       if (state.isDecline) {
         guestsInput.value = "0";
       } else if (!guestsInput.value || Number(guestsInput.value) < 1) {
@@ -216,56 +215,3 @@
       submitBtn.textContent = isSubmitting
         ? "Envoi en cours..."
         : "Confirmer ma réponse";
-
-      if (statusText !== undefined) {
-        statusMsg.textContent = statusText;
-        statusMsg.className = `status ${statusType}`.trim();
-      }
-
-      emailPreview.innerHTML = renderEmailHtml(getFormState());
-    }
-
-    [nameInput, responseSelect, guestsInput, noteInput].forEach((el) => {
-      el.addEventListener("input", () => renderUi());
-      el.addEventListener("change", () => renderUi());
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const state = getFormState();
-
-      if (!state.guestName) {
-        renderUi("Veuillez saisir votre nom et prénom.", "err", false);
-        nameInput.focus();
-        return;
-      }
-
-      if (!state.responseValue) {
-        renderUi("Veuillez sélectionner une réponse.", "err", false);
-        responseSelect.focus();
-        return;
-      }
-
-      renderUi("Envoi en cours...", "", true);
-
-      try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          guest_name: state.guestName,
-          status_label: state.statusLabel,
-          guests_count: state.guestsCount,
-          note: state.note,
-        });
-
-        form.reset();
-        renderUi("Votre réponse a bien été envoyée. Merci !", "ok", false);
-      } catch (error) {
-        console.error("EmailJS Error:", error);
-        const detail = error?.text || error?.message || "Erreur réseau";
-        renderUi(`Échec de l'envoi (${detail}).`, "err", false);
-      }
-    });
-
-    renderUi();
-  </script>
-</body>
-</html>
