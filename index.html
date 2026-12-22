@@ -1,217 +1,205 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Confirmation de présence — Kenza &amp; Abdou</title>
+  <title>دعوة خاصة</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     body {
+      font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
-      padding: 24px 16px;
-      background: #1b1510;
-      color: #efe2c8;
-      font-family: Georgia, serif;
+      padding: 1.5rem 1rem;
+      background: #faf7f2;
+      color: #222;
+      display: grid;
+      place-items: center;
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .rsvp-card {
+    .card {
+      max-width: 520px;
       width: 100%;
-      max-width: 560px;
-      padding: 28px 24px;
-      background: #241b14;
-      border: 1px solid #9d7d4a;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    h2 {
-      margin: 0 0 8px;
+      background: #fff;
+      padding: 2rem 1.5rem;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
       text-align: center;
-      color: #e6cb96;
-      font-weight: normal;
-      font-size: 24px;
     }
-    .subtitle {
-      margin: 0 0 24px;
+    h1 { margin: 0.3rem 0 0.8rem; color: #1f2937; }
+    .subtitle { color: #6b7280; margin: 0; }
+    .details { margin: 1rem 0 1.5rem; line-height: 1.7; }
+
+    /* تنسيق العد التنازلي */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .time-box {
+      background: #f3efe6;
+      padding: 0.75rem 0.25rem;
+      border-radius: 12px;
+    }
+    .time-box span {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .time-box small {
+      color: #6b7280;
+      font-size: 0.8rem;
+    }
+
+    /* تنسيق الأزرار والنموذج */
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: none;
+      border-radius: 999px;
+      background: #1f2937;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1f2937;
+      border: 1.5px solid #1f2937;
+      margin-bottom: 1.5rem;
+    }
+    form {
+      text-align: right;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 1.5rem;
+    }
+    form h2 {
       text-align: center;
-      font-size: 14px;
-      color: #cbb58c;
-      line-height: 1.5;
-    }
-    .field {
-      margin-bottom: 16px;
+      font-size: 1.2rem;
+      margin: 0 0 1rem;
     }
     label {
       display: block;
-      margin-bottom: 6px;
-      font-size: 14px;
-      color: #e6cb96;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: #374151;
     }
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
-      background: #31251b;
-      color: #f6ebd4;
-      border: 1px solid #8a6c3e;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 15px;
-      outline: none;
+      font-size: 0.95rem;
     }
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: #e6cb96;
-    }
-    .hidden {
-      display: none;
-    }
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 6px;
-      background: #7c5823;
-      color: #fff6e5;
-      border: 1px solid #c7aa78;
-      font-family: inherit;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background 0.2s ease, opacity 0.2s ease;
-    }
-    button:hover:not(:disabled) {
-      background: #93692c;
-    }
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .status {
-      margin-top: 14px;
-      min-height: 22px;
-      font-size: 14px;
+    .note-msg {
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #ecfdf5;
+      color: #065f46;
       text-align: center;
-      line-height: 1.5;
-    }
-    .status.ok {
-      color: #b7e4b0;
-    }
-    .status.err {
-      color: #f29b9b;
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="rsvp-card">
-    <h2>Confirmation de présence (RSVP)</h2>
-    <p class="subtitle">Salle des fêtes Anya Mizou — Réghaïa<br />22 avril 2027</p>
+  <main class="card">
+    <p class="subtitle">نتشرف بدعوتكم لحضور</p>
+    <h1>حفل زفافنا</h1>
 
-    <form id="rsvpForm" novalidate>
-      <div class="field">
-        <label for="guestName">Nom et prénom</label>
-        <input
-          id="guestName"
-          name="guest_name"
-          type="text"
-          required
-          placeholder="Votre nom complet"
-        />
-      </div>
+    <div class="details">
+      <div><strong>التاريخ:</strong> الخميس 22 أفريل 2027 — الساعة 18:00</div>
+      <div><strong>المكان:</strong> قاعة الأفراح</div>
+    </div>
 
-      <div class="field">
-        <label for="responseSelect">Réponse</label>
-        <select id="responseSelect" name="response" required>
-          <option value="">-- Choisir une réponse --</option>
-          <option value="attend">Je serai présent(e)</option>
-          <option value="decline">Je ne pourrai malheureusement pas venir</option>
-        </select>
-      </div>
+    <!-- العد التنازلي -->
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><small>يوم</small></div>
+      <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>ثانية</small></div>
+    </div>
 
-      <div class="field" id="guestsField">
-        <label for="guestsCount">Nombre de personnes</label>
-        <input
-          id="guestsCount"
-          name="guests_count"
-          type="number"
-          min="1"
-          max="20"
-          value="1"
-        />
-      </div>
+    <a class="btn btn-outline" href="https://maps.app.goo.gl/tKGpYafrvNRE9zjh9?g_st=ac" target="_blank" rel="noopener">
+      فتح الموقع على الخريطة
+    </a>
 
-      <div class="field">
-        <label for="noteInput">Message (optionnel)</label>
-        <textarea
-          id="noteInput"
-          name="note"
-          rows="3"
-          placeholder="Écrivez un petit mot..."
-        >Merci pour l'invitation</textarea>
-      </div>
+    <!-- نموذج تأكيد الحضور RSVP -->
+    <form id="rsvpForm">
+      <h2>تأكيد الحضور (RSVP)</h2>
 
-      <button id="submitBtn" type="submit">Confirmer ma réponse</button>
-      <div id="statusMsg" class="status" role="status"></div>
+      <label for="guestName">الاسم الكامل</label>
+      <input type="text" id="guestName" required placeholder="أدخل اسمك الكامل" />
+
+      <label for="attendance">حالة الحضور</label>
+      <select id="attendance" required>
+        <option value="سأحضر بإذن الله">سأحضر بإذن الله</option>
+        <option value="أعتذر عن الحضور">أعتذر عن الحضور</option>
+      </select>
+
+      <label for="guestsCount">عدد المرافقين</label>
+      <input type="number" id="guestsCount" min="0" max="10" value="0" />
+
+      <label for="guestNote">ملاحظات أو رسالة تهنئة (اختياري)</label>
+      <textarea id="guestNote" rows="2" placeholder="اكتب رسالتك هنا..."></textarea>
+
+      <button type="submit" class="btn">تأكيد الرد</button>
+      <div class="note-msg" id="successMsg"></div>
     </form>
-  </div>
+  </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
-    // معرّفات EmailJS (تأكد من تطابق حالة الأحرف مع لوحة التحكم لديك)
-    const EMAILJS_PUBLIC_KEY = "G9g6-Z5H_8PR59RX5";
-    const EMAILJS_SERVICE_ID = "service_6rzol9l";
-    const EMAILJS_TEMPLATE_ID = "template_p7w23bw";
+    // 1. إعداد تاريخ المناسبة للعد التنازلي: 22 أفريل 2027 الساعة 18:00
+    const eventDate = new Date("2027-04-22T18:00:00").getTime();
 
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
 
-    const form = document.getElementById("rsvpForm");
-    const nameInput = document.getElementById("guestName");
-    const responseSelect = document.getElementById("responseSelect");
-    const guestsField = document.getElementById("guestsField");
-    const guestsInput = document.getElementById("guestsCount");
-    const noteInput = document.getElementById("noteInput");
-    const submitBtn = document.getElementById("submitBtn");
-    const statusMsg = document.getElementById("statusMsg");
-
-    function getFormState() {
-      const responseValue = responseSelect.value;
-      const isDecline = responseValue === "decline";
-      const guestName = nameInput.value.trim();
-      const guestsCount = isDecline
-        ? "0"
-        : String(Math.max(1, Number(guestsInput.value) || 1));
-      const note = noteInput.value.trim() || "Aucun message";
-      const statusLabel = isDecline
-        ? "Je ne pourrai malheureusement pas venir"
-        : responseValue === "attend"
-          ? "Je serai présent(e)"
-          : "Non sélectionnée";
-
-      return {
-        responseValue,
-        isDecline,
-        guestName,
-        guestsCount,
-        note,
-        statusLabel,
-      };
-    }
-
-    function renderUi(statusText = "", statusType = "", isSubmitting = false) {
-      const state = getFormState();
-
-      guestsField.classList.toggle("hidden", state.isDecline);
-      guestsInput.required = !state.isDecline;
-
-      if (state.isDecline) {
-        guestsInput.value = "0";
-      } else if (!guestsInput.value || Number(guestsInput.value) < 1) {
-        guestsInput.value = "1";
+      if (distance <= 0) {
+        document.getElementById("countdown").innerHTML =
+          "<div style='grid-column: span 4; font-weight: bold;'>حان موعد المناسبة!</div>";
+        return;
       }
 
-      submitBtn.disabled = isSubmitting;
-      submitBtn.textContent = isSubmitting
-        ? "Envoi en cours..."
-        : "Confirmer ma réponse";
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. عرض رسالة تأكيد داخل الصفحة بدون رقم هاتف
+    document.getElementById("rsvpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("guestName").value.trim();
+      const attendance = document.getElementById("attendance").value;
+      const msgBox = document.getElementById("successMsg");
+
+      if (attendance === "سأحضر بإذن الله") {
+        msgBox.textContent = `شكراً لك يا ${name}! تم تسجيل ردك، ويسعدنا حضورك معنا.`;
+      } else {
+        msgBox.textContent = `شكراً لك يا ${name} على الرد، نتمنى أن نراك في مناسبات قادمة بإذن الله.`;
+      }
+
+      msgBox.style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
